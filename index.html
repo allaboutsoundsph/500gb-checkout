@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>500GB External HDD - Best Seller</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #0f0f0f;
+    color: white;
+}
+
+.header {
+    background: linear-gradient(45deg,#ff0000,#ff7300);
+    text-align: center;
+    padding: 20px;
+}
+
+.container {
+    padding: 20px;
+    max-width: 800px;
+    margin: auto;
+}
+
+.price {
+    font-size: 32px;
+    color: #00ff88;
+    font-weight: bold;
+}
+
+.section {
+    background: #1c1c1c;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+button {
+    background: red;
+    color: white;
+    padding: 15px;
+    width: 100%;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    margin-top: 15px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: darkred;
+}
+
+.messenger-btn {
+    background: #0084ff;
+}
+
+.stock {
+    color: yellow;
+    font-weight: bold;
+}
+
+.timer {
+    color: #ffff00;
+    font-size: 20px;
+}
+
+.popup {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background: #222;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 14px;
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+<h1>🔥 500GB EXTERNAL HARD DRIVE 🔥</h1>
+<p class="timer">⏳ Promo Ends In: <span id="countdown"></span></p>
+<p class="stock">⚠️ Only <span id="stock">7</span> Stocks Left!</p>
+</div>
+
+<div class="container">
+
+<h2 class="price">₱1,500 - FREE SHIPPING (COD)</h2>
+
+<div class="section">
+<h3>📦 What's Inside:</h3>
+<p>📀 60,000 na kanta</p>
+<p>🎧 FREE DJ Apps</p>
+<p>🎶 Complete Party & Event Music Package</p>
+<p>💯 320kbps High Quality</p>
+<p>🚚 Nationwide Delivery</p>
+</div>
+
+<div class="section">
+<h3>🚚 Estimated Delivery Time:</h3>
+<p id="delivery"></p>
+</div>
+
+<div class="section">
+<h3>📝 Order Form</h3>
+<form action="https://formsubmit.co/allaboutsoundsph@gmail.com" method="POST">
+
+<input type="text" name="Full Name" placeholder="Full Name" required>
+
+<input type="tel" name="Mobile Number"
+placeholder="09XXXXXXXXX"
+pattern="^09\d{9}$"
+title="Enter valid PH number"
+required>
+
+<textarea name="Complete Address" placeholder="Complete Address" required></textarea>
+
+<input type="text" name="Nearest Landmark" placeholder="Nearest Landmark" required>
+
+<input type="hidden" name="_next" value="thankyou.html">
+
+<button type="submit">ORDER NOW - CASH ON DELIVERY</button>
+</form>
+
+<a href="https://m.me/allaboutsoundsphmain" target="_blank">
+<button type="button" class="messenger-btn">
+Chat & Order via Messenger
+</button>
+</a>
+
+</div>
+
+</div>
+
+<div class="popup" id="popup"></div>
+
+<script>
+
+// COUNTDOWN TIMER (24hrs reset)
+var countDownDate = new Date().getTime() + (24*60*60*1000);
+setInterval(function(){
+var now = new Date().getTime();
+var distance = countDownDate - now;
+var h = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+var m = Math.floor((distance%(1000*60*60))/(1000*60));
+var s = Math.floor((distance%(1000*60))/1000);
+document.getElementById("countdown").innerHTML = h+"h "+m+"m "+s+"s";
+},1000);
+
+// STOCK REDUCER
+var stock = 7;
+setInterval(function(){
+if(stock > 3){
+stock--;
+document.getElementById("stock").innerHTML = stock;
+}
+},15000);
+
+// DELIVERY ETA (PH)
+var days = Math.floor(Math.random() * 3) + 2;
+document.getElementById("delivery").innerHTML =
+"📦 Estimated arrival: "+days+"-5 Days (Luzon) | 4-7 Days (Visayas/Mindanao)";
+
+// LIVE ORDER POPUP
+var names = ["Mark from Manila","Jessa from Cavite","Ryan from Cebu","Anna from Davao"];
+setInterval(function(){
+var randomName = names[Math.floor(Math.random()*names.length)];
+var popup = document.getElementById("popup");
+popup.innerHTML = "🛒 "+randomName+" just ordered the 500GB HDD!";
+popup.style.display = "block";
+setTimeout(function(){
+popup.style.display="none";
+},4000);
+},10000);
+
+// AUTO MESSENGER POPUP AFTER 15s
+setTimeout(function(){
+window.open("https://m.me/allaboutsoundsphmain","_blank");
+},15000);
+
+</script>
+
+</body>
+</html>
